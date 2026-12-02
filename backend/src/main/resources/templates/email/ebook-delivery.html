@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${subject}">Your eBooks</title></head>
+<body style="margin:0;background:#f3f5f8;font-family:Arial,Helvetica,sans-serif;color:#20242a">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:24px 12px">
+    <tr><td align="center"><table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#fff;border-radius:10px">
+        <tr><td style="padding:24px 32px;background:#173b35;color:#fff;font-size:20px;font-weight:bold">Ministry Bookstore</td></tr>
+        <tr><td style="padding:32px">
+            <h1 style="font-size:24px;margin-top:0">Your digital books are ready</h1>
+            <p>Hello <span th:text="${customerName}">Customer</span>,</p>
+            <p>Digital books for order <strong th:text="${orderReference}">ORD</strong> are ready.</p>
+            <ul><li th:each="book : ${books}" th:text="${book}">Book title</li></ul>
+            <div th:if="${hasDownloadLinks}">
+                <p>The files are larger than the email attachment limit. Use each secure, time-limited link below:</p>
+                <p th:each="download : ${downloadLinks}">
+                    <strong th:text="${download.bookName}">Book</strong><br>
+                    <a th:href="${download.url}" style="color:#176b59">Download eBook</a>
+                </p>
+                <p>Links expire after <span th:text="${linkExpirationHours}">24</span> hours and have a limited number of downloads. Do not forward them.</p>
+            </div>
+            <p th:unless="${hasDownloadLinks}">Your PDF or EPUB files are attached to this email. Keep them in a secure place.</p>
+            <p>If you did not place this order, contact the ministry and do not share these files or links.</p>
+        </td></tr>
+        <tr><td style="padding:20px 32px;background:#f7f8fa;color:#68717c;font-size:12px">Delivery is restricted to eligible digital items on this order.</td></tr>
+    </table></td></tr>
+</table>
+</body>
+</html>

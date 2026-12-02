@@ -1,0 +1,35 @@
+spring:
+  jpa:
+    show-sql: true
+  flyway:
+    enabled: true
+  mail:
+    host: localhost
+    port: 1025
+    username: ""
+    password: ""
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+            required: false
+
+app:
+  jwt:
+    # Test-only ephemeral signing key (>= 32 bytes) overridden in CI/runtime
+    secret: ${TEST_JWT_SECRET:VGVzdE9ubHlFcGhlbWVyYWxKd3RTZWNyZXRLZXlGb3JJbnRlZ3JhdGlvblRlc3RzMTIzNDU2Nzg=}
+  auth:
+    refresh-cookie-secure: false
+    refresh-cookie-same-site: Lax
+  bootstrap:
+    super-admin:
+      enabled: false
+  invitation:
+    expiration-hours: 24
+  mail:
+    from-address: test-noreply@ministry.org
+    from-name: Ministry Test Suite
+  storage:
+    local-root: ./target/test-uploads

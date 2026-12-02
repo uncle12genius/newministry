@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${subject}">Order received</title>
+</head>
+<body style="margin:0;background:#f3f5f8;font-family:Arial,Helvetica,sans-serif;color:#20242a">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:24px 12px;background:#f3f5f8">
+    <tr><td align="center">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0"
+               style="width:100%;max-width:600px;background:#fff;border-radius:10px;overflow:hidden">
+            <tr><td style="padding:24px 32px;background:#173b35;color:#fff;font-size:20px;font-weight:bold">
+                Ministry Bookstore
+            </td></tr>
+            <tr><td style="padding:32px">
+                <h1 style="font-size:24px;margin:0 0 16px">We received your order</h1>
+                <p style="line-height:1.6">Hello <span th:text="${customerName}">Customer</span>, thank you for your order.</p>
+                <p style="line-height:1.6"><strong>Order reference:</strong> <span th:text="${orderReference}">ORD</span></p>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="8" style="border-collapse:collapse">
+                    <tr style="background:#f3f5f8"><th align="left">Book</th><th align="center">Qty</th><th align="right">Amount</th></tr>
+                    <tr th:each="book : ${books}">
+                        <td style="border-bottom:1px solid #e6e9ed" th:text="${book.name}">Book title</td>
+                        <td align="center" style="border-bottom:1px solid #e6e9ed" th:text="${book.quantity}">1</td>
+                        <td align="right" style="border-bottom:1px solid #e6e9ed" th:text="${book.lineTotal}">0.00</td>
+                    </tr>
+                </table>
+                <p style="font-size:18px"><strong>Total: KES <span th:text="${total}">0.00</span></strong></p>
+                <p><strong>Payment status:</strong> <span th:text="${paymentStatus}">AWAITING_VERIFICATION</span></p>
+                <p style="line-height:1.6"><strong>Payment instructions</strong><br>
+                    <span style="white-space:pre-line" th:text="${paymentInstructions}">Payment instructions</span></p>
+                <p style="line-height:1.6;color:#59636e">Your payment information will be reviewed by our team. A submitted confirmation is not treated as payment until verified.</p>
+            </td></tr>
+            <tr><td style="padding:20px 32px;background:#f7f8fa;color:#68717c;font-size:12px">
+                This is an automated order notification. Please keep your order reference for support enquiries.
+            </td></tr>
+        </table>
+    </td></tr>
+</table>
+</body>
+</html>

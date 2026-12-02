@@ -1,0 +1,35 @@
+spring:
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  thymeleaf:
+    cache: true
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+management:
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:https://ais-pre-njul46p2g7a6iln5aerhir-964691708639.europe-west2.run.app}
+  auth:
+    refresh-cookie-secure: true
+    refresh-cookie-same-site: ${AUTH_COOKIE_SAME_SITE:None}
+
+logging:
+  level:
+    root: WARN
+    com.ministry.api: INFO
+    org.springframework.web: WARN
+    org.springframework.security: WARN
+    org.flywaydb: INFO

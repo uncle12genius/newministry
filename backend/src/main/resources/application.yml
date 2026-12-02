@@ -1,0 +1,168 @@
+spring:
+  application:
+    name: ministry-api
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: MinistryHikariPool
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:15}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+        default_batch_fetch_size: 25
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+    baseline-on-migrate: false
+
+  jackson:
+    time-zone: UTC
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 15MB
+
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${MAIL_STARTTLS_ENABLE:true}
+            required: ${MAIL_STARTTLS_REQUIRED:true}
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    check-template-location: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+  error:
+    whitelabel:
+      enabled: false
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+app:
+  api:
+    base-path: /api/v1
+
+  frontend:
+    base-url: ${FRONTEND_BASE_URL:http://localhost:3000}
+
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+    allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+    allowed-headers: Authorization,Content-Type,Accept,Origin,X-Requested-With,X-XSRF-TOKEN
+    exposed-headers: Content-Disposition,X-Trace-Id,Retry-After,X-CSRF-TOKEN
+    allow-credentials: true
+    max-age-seconds: 3600
+
+  jwt:
+    # Required: standard Base64 encoding of at least 32 random bytes; no fallback secret.
+    secret: ${JWT_SECRET}
+    issuer: ${JWT_ISSUER:ministry-api}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+
+  auth:
+    refresh-cookie-name: ${AUTH_COOKIE_NAME:ministry_refresh_token}
+    refresh-cookie-secure: ${AUTH_COOKIE_SECURE:true}
+    refresh-cookie-same-site: ${AUTH_COOKIE_SAME_SITE:None}
+    password-reset-expiration-ms: ${AUTH_PASSWORD_RESET_EXPIRATION_MS:1800000}
+    login-max-attempts: ${AUTH_LOGIN_MAX_ATTEMPTS:5}
+    login-window-seconds: ${AUTH_LOGIN_WINDOW_SECONDS:900}
+    login-lockout-seconds: ${AUTH_LOGIN_LOCKOUT_SECONDS:900}
+
+  bootstrap:
+    super-admin:
+      enabled: ${BOOTSTRAP_SUPER_ADMIN_ENABLED:true}
+      email: ${BOOTSTRAP_SUPER_ADMIN_EMAIL:}
+      password: ${BOOTSTRAP_SUPER_ADMIN_PASSWORD:}
+      full-name: ${BOOTSTRAP_SUPER_ADMIN_NAME:Super Administrator}
+
+  invitation:
+    expiration-hours: ${INVITATION_EXPIRATION_HOURS:24}
+
+  mail:
+    from-address: ${MAIL_FROM_ADDRESS:noreply@ministry.org}
+    from-name: ${MAIL_FROM_NAME:Ministry Administration}
+
+  email-delivery:
+    encryption-key: ${EMAIL_OUTBOX_ENCRYPTION_KEY}
+    batch-size: ${EMAIL_DELIVERY_BATCH_SIZE:25}
+    max-automatic-attempts: ${EMAIL_DELIVERY_MAX_ATTEMPTS:6}
+    retry-base-seconds: ${EMAIL_DELIVERY_RETRY_BASE_SECONDS:60}
+    max-retry-seconds: ${EMAIL_DELIVERY_MAX_RETRY_SECONDS:21600}
+    ebook-link-expiration-hours: ${EBOOK_LINK_EXPIRATION_HOURS:24}
+    ebook-link-max-downloads: ${EBOOK_LINK_MAX_DOWNLOADS:5}
+    max-ebook-attachment-bytes: ${EMAIL_MAX_EBOOK_ATTACHMENT_BYTES:15728640}
+    public-api-base-url: ${PUBLIC_API_BASE_URL:http://localhost:8080}
+
+  storage:
+    local-root: ${STORAGE_LOCAL_ROOT:./storage/uploads}
+    max-file-size-bytes: ${STORAGE_MAX_FILE_SIZE_BYTES:10485760}
+    allowed-extensions:
+      - jpg
+      - jpeg
+      - png
+    allowed-content-types:
+      - image/jpeg
+      - image/png
+
+  orders:
+    payment-data-encryption-key: ${ORDER_PAYMENT_DATA_ENCRYPTION_KEY}
+    reservation-minutes: ${ORDER_RESERVATION_MINUTES:60}
